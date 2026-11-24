@@ -94,7 +94,7 @@ body[data-v="login"] #app,body[data-v="admin"] #app,body[data-v="map"] #app,body
 #punch{display:none;height:calc(100% - var(--tb));overflow:auto;padding:16px 20px}body[data-v="punch"] #punch{display:block}
 .pclk{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:10px}
 .pc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:16px;border:3px solid var(--line);background:var(--surf);min-height:150px}.pc b{font-size:24px}.pc span,.pc em{font-style:normal;color:var(--mute);font-size:15px}.pc i{margin-top:auto;font-style:normal;font-weight:800;text-align:center;padding:10px;border-radius:10px;background:var(--red);color:#fff;font-size:18px}.pc.in{border-color:#12946f}.pc.in em{color:#12946f;font-weight:700}.pc.in i{background:#12946f}
-.pmsg{background:#12946f;color:#fff;padding:18px 20px;border-radius:14px;font-weight:800;font-size:24px;margin-bottom:14px}.pkv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;align-items:center;justify-content:center;padding:16px}.pkv.show{display:flex}.pkb{background:var(--surf);border-radius:20px;padding:22px;width:min(380px,100%);text-align:center}.pkb h2{margin:0 0 4px;font-size:26px}.pkb p{margin:0 0 10px;color:var(--mute)}.pkd{display:flex;gap:14px;justify-content:center;margin:8px 0}.pkd i{width:20px;height:20px;border-radius:50%;border:3px solid var(--line)}.pkd i.f{background:var(--red);border-color:var(--red)}.pke{min-height:26px;color:var(--red);font-weight:700}.pkp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.pkp button{height:64px;border-radius:14px;border:2px solid var(--line);font-size:26px;font-weight:800;background:var(--bg)}.pkok{width:100%;height:64px;border-radius:14px;background:#12946f;color:#fff;font-size:22px;font-weight:800;margin:8px 0}.pkc{margin-top:6px;padding:10px 24px;border-radius:12px;border:2px solid var(--line);font-weight:700}.sg{display:inline-flex;align-items:center;gap:6px;margin:3px 14px 3px 0}.sg button{padding:6px 10px;border-radius:8px;border:2px solid var(--line)}#tb button[data-sxa],#tb button[data-sxc]{padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surf)}
+.qp{display:none;position:fixed;inset:0;background:var(--red);z-index:50;align-items:center;justify-content:center;padding:16px;overflow:auto}.qp.show{display:flex}.qpb{background:var(--surf);border-radius:22px;padding:26px;width:min(420px,100%);text-align:center}.qpb .pkc{margin:10px 6px 0}.qpt{font-size:22px;font-weight:800}.qpc{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 8px}.qpn{font-size:34px;font-weight:800;margin:10px 0}.qpa{font-size:24px;margin-bottom:6px}.qps{color:var(--mute);margin-bottom:12px}.qpd{font-size:72px;color:#12946f;font-weight:800;line-height:1}.qpl{width:100%;margin-top:10px;padding:14px;border-radius:12px;border:2px solid var(--line);font-weight:800;font-size:18px}.pmsg{background:#12946f;color:#fff;padding:18px 20px;border-radius:14px;font-weight:800;font-size:24px;margin-bottom:14px}.pkv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;align-items:center;justify-content:center;padding:16px}.pkv.show{display:flex}.pkb{background:var(--surf);border-radius:20px;padding:22px;width:min(380px,100%);text-align:center}.pkb h2{margin:0 0 4px;font-size:26px}.pkb p{margin:0 0 10px;color:var(--mute)}.pkd{display:flex;gap:14px;justify-content:center;margin:8px 0}.pkd i{width:20px;height:20px;border-radius:50%;border:3px solid var(--line)}.pkd i.f{background:var(--red);border-color:var(--red)}.pke{min-height:26px;color:var(--red);font-weight:700}.pkp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.pkp button{height:64px;border-radius:14px;border:2px solid var(--line);font-size:26px;font-weight:800;background:var(--bg)}.pkok{width:100%;height:64px;border-radius:14px;background:#12946f;color:#fff;font-size:22px;font-weight:800;margin:8px 0}.pkc{margin-top:6px;padding:10px 24px;border-radius:12px;border:2px solid var(--line);font-weight:700}.sg{display:inline-flex;align-items:center;gap:6px;margin:3px 14px 3px 0}.sg button{padding:6px 10px;border-radius:8px;border:2px solid var(--line)}#tb button[data-sxa],#tb button[data-sxc]{padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surf)}
 #login,#admin{display:none}
 body[data-v="login"] #login{display:flex}
 body[data-v="admin"] #admin{display:block}
@@ -368,6 +368,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 </div>
 <div class="ov" id="ov"><div class="dlg" id="dlg"></div></div>
 <div id="login"></div>
+<div id="qp" class="qp"></div>
 <div id="admin"></div>
 <div id="kitchen"></div>
 <div id="punch"></div>
@@ -403,7 +404,7 @@ var DEFAULT_TABLES = [
 ];
 /* 訂單欄位（與原試算表相同）：0時間 1單號 2類型 3桌號 4品項 5備註 6金額 7明細JSON 8狀態 9收款 10付款方式 11收款時間 12追加 13併單結帳 14原桌號 */
 var MUT = { swapTables:1, mergeTables:1, unmergeTable:1, clearTable:1, saveItem:1, setItemOn:1, deleteItem:1, submitOrder:1, setStatus:1, setPassword:1, clearOrders:1, payOrders:1, voidOrder:1,
-  setPayMode:1, saveTables:1, setGuests:1, closeShift:1, setShiftSplit:1, moveTable:1, importBackup:1, saveStaff:1, deleteStaff:1, punch:1, savePunch:1, deletePunch:1 };
+  setPayMode:1, saveTables:1, setGuests:1, closeShift:1, setShiftSplit:1, moveTable:1, importBackup:1, saveStaff:1, deleteStaff:1, punch:1, punchByPin:1, savePunch:1, saveLeave:1, deleteLeave:1, setGrace:1, deletePunch:1 };
 
 var DB = null, store = null, initP = null, chain = Promise.resolve();
 
@@ -955,7 +956,7 @@ function getStaff(token) {
   var a = auth_(token); if (a.err) return a;
   var M = staffMap_();
   return { list: Object.keys(M).map(function (k) { return { id: k, n: M[k].n, on: M[k].on ? 1 : 0, sch: M[k].sch || {}, t: M[k].t || 0, pin: M[k].pw ? 1 : 0 }; })
-    .sort(function (x, y) { return x.t - y.t || (x.n < y.n ? -1 : 1); }) };
+    .sort(function (x, y) { return x.t - y.t || (x.n < y.n ? -1 : 1); }), grace: graceM_() };
 }
 function saveStaff(token, st) {
   var a = auth_(token); if (a.err) return a;
@@ -966,6 +967,7 @@ function saveStaff(token, st) {
   var c = cleanSch_(st.sch); if (c.err) return c;
   var pin = String(st.pin || '').trim();
   if (pin && !/^\d{4}$/.test(pin)) return { err: '打卡 PIN 需為 4 位數字' };
+  if (pin) for (k in M) if (k !== st.id && M[k].pw && M[k].pw === hash(pin)) return { err: '這組 PIN 已被其他員工使用，請換一組' };
   var id = st.id && M[st.id] ? st.id : id_(), oldPw = M[id] ? (M[id].pw || '') : '';
   M[id] = { n: n, on: st.on === false || st.on === 0 ? 0 : 1, sch: c.sch, t: M[id] ? (M[id].t || Date.now()) : Date.now(), pw: pin ? hash(pin) : (st.clrPin ? '' : oldPw) };
   return { ok: true, id: id };
@@ -981,15 +983,23 @@ function openPunch_(sid) {
 }
 function nowM_() { return fmt(new Date()).slice(0, 16); }
 function openState_(r) { return (tms_(nowM_()) - tms_(r.i)) / 36e5 <= 16 ? '上班中' : '未打下班'; }
+function schedFor_(sid, day) {
+  var L = DB.conf.leave || {}, S = staffMap_()[sid], k;
+  for (k in L) if (L[k].s === sid && L[k].d === day) return L[k].k === 'shift' ? { segs: L[k].segs || [], shift: true, note: L[k].z || '' } : { segs: [], leave: true, note: L[k].z || '' };
+  return { segs: (S && S.sch && S.sch[dowOf_(day)]) || [] };
+}
+function graceM_() { var g = +DB.conf.grace; return g > 0 ? g : 0; }
 function evalPunch_(S, r) {
-  var o = { exp: '', late: 0, early: 0, mins: 0, off: false, st: '' }, day = r.i.slice(0, 10), segs = (S && S.sch && S.sch[dowOf_(day)]) || [];
+  var o = { exp: '', late: 0, early: 0, mins: 0, off: false, st: '', leave: false, note: '' }, day = r.i.slice(0, 10), sc = schedFor_(r.s, day), segs = sc.segs, g = graceM_();
   var im = mOf_(r.i.slice(11, 16));
-  if (!segs.length) o.off = true;
+  if (sc.leave) { o.leave = true; o.exp = '請假'; o.note = sc.note; }
+  else if (!segs.length) o.off = true;
   else {
     var best = null, bd = 1e9;
     segs.forEach(function (sg) { var d = Math.abs(im - mOf_(sg[0])); if (d < bd) { bd = d; best = sg; } });
-    o.exp = best[0] + '–' + best[1]; o.late = Math.max(0, im - mOf_(best[0]));
-    if (r.o && r.o.slice(0, 10) === day) o.early = Math.max(0, mOf_(best[1]) - mOf_(r.o.slice(11, 16)));
+    o.exp = best[0] + '–' + best[1] + (sc.shift ? '（改班）' : '');
+    var late = im - mOf_(best[0]); o.late = late > g ? late : 0;
+    if (r.o && r.o.slice(0, 10) === day) { var ea = mOf_(best[1]) - mOf_(r.o.slice(11, 16)); o.early = ea > g ? ea : 0; }
   }
   if (r.o) o.mins = Math.max(0, Math.round((tms_(r.o) - tms_(r.i)) / 60000)); else o.st = openState_(r);
   return o;
@@ -1007,32 +1017,103 @@ function punch(token, sid, pin) {
   P[id_()] = { s: sid, n: S.n, i: now, o: '' };
   return { ok: true, action: 'in', time: now.slice(11) };
 }
+function pinFind_(pin) {
+  var M = staffMap_(), h = hash(String(pin || '')), k, hit = [];
+  for (k in M) if (M[k].on && M[k].pw && M[k].pw === h) hit.push(k);
+  return hit;
+}
+var PTRY_ = { n: 0, until: 0 };
+function punchLookup(pin) {
+  if (Date.now() < PTRY_.until) return { err: '輸入錯誤次數過多，請 ' + Math.ceil((PTRY_.until - Date.now()) / 1000) + ' 秒後再試' };
+  var hit = pinFind_(pin);
+  if (hit.length > 1) return { err: '這組 PIN 有多位員工重複，請通知店長重新設定' };
+  if (!hit.length) { if (++PTRY_.n >= 5) { PTRY_.n = 0; PTRY_.until = Date.now() + 30000; } return { err: '找不到這組 PIN' }; }
+  PTRY_.n = 0;
+  var sid = hit[0], S = staffMap_()[sid], o = openPunch_(sid), r = o ? punchMap_()[o] : null, inn = !!(r && openState_(r) === '上班中');
+  return { sid: sid, n: S.n, action: inn ? 'out' : 'in', time: nowM_().slice(11), since: inn ? r.i.slice(11) : '', stale: !!(r && !inn),
+    segs: schedFor_(sid, todayStr()).segs.map(function (g) { return g[0] + '–' + g[1]; }), leave: !!schedFor_(sid, todayStr()).leave };
+}
+function punchByPin(pin) { var f = punchLookup(pin); if (f.err) return f; return punch('local', f.sid, pin); }
 function getPunchBoard(token) {
   var a = auth_(token); if (a.err) return a;
-  var M = staffMap_(), P = punchMap_(), today = todayStr(), dow = dowOf_(today), k;
+  var M = staffMap_(), P = punchMap_(), today = todayStr(), k;
   var list = Object.keys(M).filter(function (s) { return M[s].on; }).sort(function (x, y) { return (M[x].t || 0) - (M[y].t || 0); }).map(function (s) {
-    var o = openPunch_(s), r = o ? P[o] : null, inn = !!(r && openState_(r) === '上班中');
-    return { id: s, n: M[s].n, segs: ((M[s].sch || {})[dow] || []).map(function (g) { return g[0] + '–' + g[1]; }),
-      need: M[s].pw ? 1 : 0, state: inn ? 'in' : 'out', since: inn ? r.i.slice(5, 16) : '', late: inn ? evalPunch_(M[s], r).late : 0, stale: !!(r && !inn) };
+    var o = openPunch_(s), r = o ? P[o] : null, inn = !!(r && openState_(r) === '上班中'), sc = schedFor_(s, today);
+    return { id: s, n: M[s].n, segs: sc.segs.map(function (g) { return g[0] + '–' + g[1]; }), leave: !!sc.leave, shift: !!sc.shift, need: M[s].pw ? 1 : 0,
+      state: inn ? 'in' : 'out', since: inn ? r.i.slice(5, 16) : '', late: inn ? evalPunch_(M[s], r).late : 0, stale: !!(r && !inn) };
   });
   var recs = [];
   for (k in P) if (P[k].i.slice(0, 10) === today) { var e = evalPunch_(M[P[k].s], P[k]); recs.push({ n: M[P[k].s] ? M[P[k].s].n : P[k].n, i: P[k].i.slice(11), o: P[k].o ? P[k].o.slice(11) : '', mins: e.mins, late: e.late, st: e.st }); }
   recs.sort(function (x, y) { return x.i < y.i ? -1 : 1; });
   return { today: today, staff: list, recs: recs };
 }
+function ymd_(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
 function listPunches(token, from, to, sid) {
   var a = auth_(token); if (a.err) return a;
   var M = staffMap_(), P = punchMap_(), recs = [], sum = {}, k;
+  function S_(s, n) { return sum[s] || (sum[s] = { s: s, n: n, cnt: 0, mins: 0, lateC: 0, lateM: 0, earlyC: 0, earlyM: 0, absC: 0, leaveD: 0 }); }
   for (k in P) {
     var r = P[k], d = r.i.slice(0, 10);
     if (d < from || d > to || (sid && r.s !== sid)) continue;
     var S = M[r.s], e = evalPunch_(S, r), n = S ? S.n : r.n;
-    recs.push({ id: k, s: r.s, n: n, i: r.i, o: r.o, exp: e.exp, late: e.late, early: e.early, mins: e.mins, off: e.off, st: e.st });
-    var m = sum[r.s] || (sum[r.s] = { s: r.s, n: n, cnt: 0, mins: 0, lateC: 0, lateM: 0, earlyC: 0, earlyM: 0 });
+    recs.push({ id: k, s: r.s, n: n, i: r.i, o: r.o, z: r.z || '', exp: e.exp, late: e.late, early: e.early, mins: e.mins, off: e.off, leave: e.leave, st: e.st });
+    var m = S_(r.s, n);
     m.cnt++; m.mins += e.mins; if (e.late > 0) { m.lateC++; m.lateM += e.late; } if (e.early > 0) { m.earlyC++; m.earlyM += e.early; }
   }
+  var abs = [], leaves = [], today = todayStr(), nowm = mOf_(nowM_().slice(11)), last = to < today ? to : today, s;
+  for (s in M) {
+    var St = M[s]; if (!St.on || (sid && s !== sid)) continue;
+    var born = St.t ? ymd_(new Date(St.t)) : '0000-00-00';
+    var dt = new Date(+from.slice(0, 4), +from.slice(5, 7) - 1, +from.slice(8, 10)), day;
+    for (; (day = ymd_(dt)) <= last; dt.setDate(dt.getDate() + 1)) {
+      if (day < born) continue;
+      var sc = schedFor_(s, day);
+      if (sc.leave) { leaves.push({ s: s, n: St.n, d: day, z: sc.note }); S_(s, St.n).leaveD++; continue; }
+      sc.segs.forEach(function (sg) {
+        if (!(day < today || mOf_(sg[1]) <= nowm)) return;
+        var covered = false, kk;
+        for (kk in P) {
+          var q = P[kk]; if (q.s !== s || q.i.slice(0, 10) !== day) continue;
+          var im = mOf_(q.i.slice(11, 16)), om = q.o && q.o.slice(0, 10) === day ? mOf_(q.o.slice(11, 16)) : 1440;
+          if (im < mOf_(sg[1]) && om > mOf_(sg[0])) { covered = true; break; }
+        }
+        if (!covered) { abs.push({ s: s, n: St.n, d: day, exp: sg[0] + '–' + sg[1] + (sc.shift ? '（改班）' : '') }); S_(s, St.n).absC++; }
+      });
+    }
+  }
   recs.sort(function (x, y) { return x.i < y.i ? 1 : -1; });
-  return { recs: recs, sum: Object.keys(sum).map(function (s) { return sum[s]; }).sort(function (x, y) { return x.n < y.n ? -1 : 1; }) };
+  return { recs: recs, abs: abs, leaves: leaves, sum: Object.keys(sum).map(function (x) { return sum[x]; }).sort(function (x, y) { return x.n < y.n ? -1 : 1; }) };
+}
+function listLeaves(token, from, to) {
+  var a = auth_(token); if (a.err) return a;
+  var L = DB.conf.leave || {}, M = staffMap_(), rows = [], k;
+  for (k in L) if (L[k].d >= from && L[k].d <= to) rows.push({ id: k, s: L[k].s, n: M[L[k].s] ? M[L[k].s].n : '(已刪除)', d: L[k].d, k: L[k].k, segs: L[k].segs || [], z: L[k].z || '' });
+  rows.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : x.n < y.n ? -1 : 1; });
+  return { list: rows };
+}
+function saveLeave(token, r) {
+  var a = auth_(token); if (a.err) return a;
+  if (!staffMap_()[r.s]) return { err: '請選擇員工' };
+  if (!/^\d{4}-\d\d-\d\d$/.test(r.d || '')) return { err: '請選擇日期' };
+  var kind = r.k === 'shift' ? 'shift' : 'leave', segs = [];
+  if (kind === 'shift') {
+    var c = cleanSch_({ 0: r.segs || [] }); if (c.err) return c;
+    segs = c.sch[0] || []; if (!segs.length) return { err: '改班請至少填一個上班時段' };
+  }
+  var L = DB.conf.leave || (DB.conf.leave = {}), id = r.id && L[r.id] ? r.id : '', k;
+  for (k in L) if (L[k].s === r.s && L[k].d === r.d && k !== id) { if (!id) id = k; else delete L[k]; }
+  if (!id) id = id_();
+  L[id] = { s: r.s, d: r.d, k: kind, segs: segs, z: String(r.z || '').slice(0, 60) };
+  return { ok: true };
+}
+function deleteLeave(token, id) {
+  var a = auth_(token); if (a.err) return a;
+  if (DB.conf.leave) delete DB.conf.leave[id]; return { ok: true };
+}
+function setGrace(token, n) {
+  var a = auth_(token); if (a.err) return a;
+  n = Math.round(+n); if (!(n >= 0 && n <= 60)) return { err: '寬限分鐘請填 0 到 60' };
+  DB.conf.grace = n; return { ok: true };
 }
 function normT_(t) { t = String(t || '').trim().replace('T', ' ').slice(0, 16); return /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t) ? t : ''; }
 function savePunch(token, r) {
@@ -1044,7 +1125,7 @@ function savePunch(token, r) {
   if (r.o && !o) return { err: '下班時間格式不正確' };
   if (o && o <= i) return { err: '下班時間必須晚於上班時間' };
   var id = old ? r.id : id_();
-  P[id] = { s: S ? r.s : old.s, n: S ? S.n : old.n, i: i, o: o };
+  P[id] = { s: S ? r.s : old.s, n: S ? S.n : old.n, i: i, o: o, z: String(r.z || '').slice(0, 60) };
   return { ok: true };
 }
 function deletePunch(token, id) {
@@ -1064,7 +1145,7 @@ var API = { login: login, logout: logout, getMenu: getMenu, getMenuAdmin: getMen
   submitOrder: submitOrder, getKitchen: getKitchen, setStatus: setStatus, serveLines: serveLines, swapTables: swapTables, mergeTables: mergeTables, unmergeTable: unmergeTable, getAdmin: getAdmin, setPassword: setPassword, clearOrders: clearOrders,
   getTabs: getTabs, payOrders: payOrders, voidOrder: voidOrder, getSettings: getSettings, setPayMode: setPayMode, getFloor: getFloor, saveTables: saveTables,
   setGuests: setGuests, clearTable: clearTable, getReport2: getReport2, closeShift: closeShift, listCloses: listCloses, setShiftSplit: setShiftSplit, moveTable: moveTable,
- getStaff: getStaff, saveStaff: saveStaff, deleteStaff: deleteStaff, punch: punch, getPunchBoard: getPunchBoard, listPunches: listPunches, savePunch: savePunch, deletePunch: deletePunch,
+ getStaff: getStaff, saveStaff: saveStaff, deleteStaff: deleteStaff, punch: punch, getPunchBoard: getPunchBoard, listLeaves: listLeaves, saveLeave: saveLeave, deleteLeave: deleteLeave, setGrace: setGrace, punchLookup: punchLookup, punchByPin: punchByPin, listPunches: listPunches, savePunch: savePunch, deletePunch: deletePunch,
   exportBackup: exportBackup, importBackup: importBackup };
 
 /* ---------- 雲端同步 ---------- */
@@ -1277,7 +1358,7 @@ window.addEventListener("error",function(e){alert("發生錯誤："+e.message)})
 var drafts={},ordering=false,tabSel="map",lastR=-1,guest=false,zi=null,MENU=[],cat=0,mode="內用",table=null,cart={},token=null,role=null,sel="f",pin="",tab="orders",lastP=-1,dE=null,MA=null;
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var MUT=["swapTables","mergeTables","unmergeTable","clearTable","submitOrder","setStatus","serveLines","payOrders","voidOrder","saveItem","setItemOn","deleteItem","setPayMode","setGuests","moveTable","importBackup","clearOrders","saveStaff","deleteStaff","punch","savePunch","deletePunch"],bc=window.BroadcastChannel?new BroadcastChannel("hotpot-web"):null;
+var MUT=["swapTables","mergeTables","unmergeTable","clearTable","submitOrder","setStatus","serveLines","payOrders","voidOrder","saveItem","setItemOn","deleteItem","setPayMode","setGuests","moveTable","importBackup","clearOrders","saveStaff","deleteStaff","punch","punchByPin","savePunch","saveLeave","deleteLeave","setGrace","deletePunch"],bc=window.BroadcastChannel?new BroadcastChannel("hotpot-web"):null;
 if(bc)bc.onmessage=function(e){OFF.reload().then(function(){var v=document.body.dataset.v;if(v==="kitchen")kLoad(true);else if(v==="front"||v==="map"){if(/Item|PayMode/.test(e.data))loadMenu(true);loadMap(true)}})};
 function post(fn,args){return OFF.run(fn,args)}
 function call(fn,args,ok,fail,noTok){
@@ -1382,8 +1463,8 @@ function setV(v){document.body.dataset.v=v;drawTabs()}
 function dots(){var n=Math.max(6,pin.length),h="";for(var i=0;i<n;i++)h+='<i class="'+(i<pin.length?"f":"")+'"></i>';$("dots").innerHTML=h;$("dots").setAttribute("aria-label","已輸入 "+pin.length+" 位")}
 function press(k){if(k==="x")pin=pin.slice(0,-1);else if(k==="c")pin="";else if(pin.length<8)pin+=k;$("err").textContent="";dots()}
 function loginUI(){sel="f";pin="";var pad="";["1","2","3","4","5","6","7","8","9","c","0","x"].forEach(function(k){pad+='<button data-k="'+k+'"'+(k==="c"||k==="x"?' class="fn"':"")+' aria-label="'+(k==="c"?"清除":k==="x"?"退格":k)+'">'+(k==="c"?"清除":k==="x"?"⌫":k)+"</button>"});
- $("login").innerHTML='<div class="lg"><h2>鮮味愛喝湯</h2><p style="text-align:center;margin:8px 0 0;font-size:24px;font-weight:800">請輸入密碼</p><div class="dots" id="dots" role="status"></div><div class="err" id="err"></div><div class="pad">'+pad+'</div><button class="go" id="lg">登入</button><p id="ver" style="text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0">版本 v35</p><p id="syncL" class="syncb" style="text-align:center;margin:2px 0 0"></p></div>';dots();showVer();drawSync()}
-function showVer(){var e=$("ver");if(!e||!window.caches)return;caches.keys().then(function(k){k=k.filter(function(x){return x.indexOf("freshpot-")===0});if(k.length)e.textContent="版本 v35 · 快取 "+k.sort().pop()}).catch(function(){})}
+ $("login").innerHTML='<div class="lg"><h2>鮮味愛喝湯</h2><p style="text-align:center;margin:8px 0 0;font-size:24px;font-weight:800">請輸入密碼</p><div class="dots" id="dots" role="status"></div><div class="err" id="err"></div><div class="pad">'+pad+'</div><button class="go" id="lg">登入</button><button class="qpl" data-qp="login">🕒 員工打卡（不用登入）</button><p id="ver" style="text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0">版本 v37</p><p id="syncL" class="syncb" style="text-align:center;margin:2px 0 0"></p></div>';dots();showVer();drawSync()}
+function showVer(){var e=$("ver");if(!e||!window.caches)return;caches.keys().then(function(k){k=k.filter(function(x){return x.indexOf("freshpot-")===0});if(k.length)e.textContent="版本 v37 · 快取 "+k.sort().pop()}).catch(function(){})}
 var SYS={st:"loading",pending:0};
 function drawSync(){var t=SYS.st,x=SYS.pending,tx,cl;
  if(t==="ok"){tx=x?"☁ 上傳中 "+x:"☁ 已同步";cl="ok"}else if(t==="offline"){tx=x?"☁ 離線中（待上傳 "+x+"）":"☁ 離線中（連線後自動同步）";cl="wait"}else if(t==="nologin"){tx="☁ 未登入雲端";cl="bad"}else if(t==="error"){tx="☁ 同步異常";cl="bad"}else{tx="☁ 連線中…";cl="wait"}
@@ -1516,11 +1597,11 @@ function openClose(shift){if(!RD)return;var cash=(RD.rec.by["現金"]||{s:0}).s;
 function tMenu(){call("getMenuAdmin",[],function(d){MA=d;var names=d.cats.map(function(c){return c.t});d.items.forEach(function(i){if(names.indexOf(i.c)<0)names.push(i.c)});
  $("tb").innerHTML='<div class="ah"><h2 style="margin:0">菜單管理</h2><span class="sp"></span><button class="pri" id="mNew">＋新增品項</button></div>'+names.map(function(n){var its=d.items.filter(function(i){return i.c===n});return its.length?"<h3>"+esc(n)+"</h3>"+its.map(function(i){return'<div class="mi'+(i.on?"":" off")+'">'+(i.img?imgTag(i.img,120):'<div class="ph">'+ic(i,i.c)+'</div>')+'<div class="nm">'+(i.prep?"⏳ ":"")+esc(i.n)+"<small>"+i.v.map(function(v){return(v.l?esc(v.l)+" ":"")+"$"+v.p}).join(" / ")+'</small></div><button class="tg'+(i.on?" on":"")+'" data-tg="'+i.id+'" data-on="'+(i.on?1:0)+'">'+(i.on?"供應中":"已下架")+'</button><button class="tg" data-ed="'+i.id+'">編輯</button></div>'}).join(""):""}).join("")},bad)}
 /* ---------- 打卡／員工排班／出勤紀錄 ---------- */
-var PT=null,SE=null,STF=[],AT={from:"",to:"",sid:"",edit:null},WD=[[1,"週一"],[2,"週二"],[3,"週三"],[4,"週四"],[5,"週五"],[6,"週六"],[0,"週日"]];
+var PT=null,SE=null,LV=[],GR=0,LE=null,STF=[],AT={from:"",to:"",sid:"",edit:null},WD=[[1,"週一"],[2,"週二"],[3,"週三"],[4,"週四"],[5,"週五"],[6,"週六"],[0,"週日"]];
 function hm(m){return m>=60?Math.floor(m/60)+" 小時"+(m%60?" "+m%60+" 分":""):m+" 分"}
-function renderPunch(){$("punch").innerHTML='<div class="ah"><h1>員工打卡</h1><span class="sp"></span><span id="pclk" class="pclk"></span></div><div id="pbody"><div class="empty">載入中…</div></div><div id="pkv" class="pkv"></div>';pLoad();clearInterval(PT);var f=function(){var e=$("pclk");if(!e||document.body.dataset.v!=="punch"){clearInterval(PT);return}var d=new Date();e.textContent=d2(d.getHours())+":"+d2(d.getMinutes())+":"+d2(d.getSeconds())};f();PT=setInterval(f,1000)}
+function renderPunch(){$("punch").innerHTML='<div class="ah"><h1>員工打卡</h1><span class="sp"></span><button class="pri" data-qp="tab" style="padding:12px 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:700">輸入 PIN 快速打卡</button><span id="pclk" class="pclk"></span></div><div id="pbody"><div class="empty">載入中…</div></div><div id="pkv" class="pkv"></div>';pLoad();clearInterval(PT);var f=function(){var e=$("pclk");if(!e||document.body.dataset.v!=="punch"){clearInterval(PT);return}var d=new Date();e.textContent=d2(d.getHours())+":"+d2(d.getMinutes())+":"+d2(d.getSeconds())};f();PT=setInterval(f,1000)}
 function pLoad(msg){call("getPunchBoard",[],function(d){var h=msg?'<div class="pmsg">'+esc(msg)+"</div>":"";
- h+=d.staff.length?'<div class="pg">'+d.staff.map(function(s){var inn=s.state==="in";return'<button class="pc'+(inn?" in":"")+'" data-pu="'+esc(s.id)+'" data-pin="'+(inn?1:0)+'" data-need="'+(s.need?1:0)+'"><b>'+esc(s.n)+"</b><span>"+(s.segs.length?"今日 "+esc(s.segs.join("、")):"今日未排班")+"</span><em>"+(inn?"● 上班中（"+esc(s.since)+"）"+(s.late>0?" 遲到 "+s.late+" 分":""):(s.stale?"⚠ 上次未打下班":"尚未上班"))+"</em><i>"+(inn?"下班打卡":"上班打卡")+"</i></button>"}).join("")+"</div>":'<div class="empty">尚未建立員工<br>請到「後台 → 員工排班」新增</div>';
+ h+=d.staff.length?'<div class="pg">'+d.staff.map(function(s){var inn=s.state==="in";return'<button class="pc'+(inn?" in":"")+'" data-pu="'+esc(s.id)+'" data-pin="'+(inn?1:0)+'" data-need="'+(s.need?1:0)+'"><b>'+esc(s.n)+"</b><span>"+(s.leave?"今日請假":s.segs.length?"今日 "+esc(s.segs.join("、"))+(s.shift?"（改班）":""):"今日未排班")+"</span><em>"+(inn?"● 上班中（"+esc(s.since)+"）"+(s.late>0?" 遲到 "+s.late+" 分":""):(s.stale?"⚠ 上次未打下班":"尚未上班"))+"</em><i>"+(inn?"下班打卡":"上班打卡")+"</i></button>"}).join("")+"</div>":'<div class="empty">尚未建立員工<br>請到「後台 → 員工排班」新增</div>';
  h+="<h3>今日打卡紀錄</h3>"+(d.recs.length?'<table class="tb"><tr><th>員工</th><th>上班</th><th>下班</th><th>工時</th><th>狀況</th></tr>'+d.recs.map(function(r){return"<tr><td>"+esc(r.n)+"</td><td>"+r.i+"</td><td>"+(r.o||"—")+"</td><td>"+(r.o?hm(r.mins):"—")+"</td><td>"+(r.st||"")+(r.late>0?" 遲到 "+r.late+" 分":"")+"</td></tr>"}).join("")+"</table>":'<div class="empty">今天還沒有人打卡</div>');
  var b=$("pbody");if(b)b.innerHTML=h},function(m){var b=$("pbody");if(b)b.innerHTML='<div class="empty">'+esc(m)+"</div>"})}
 var PK=null,PKT=null;
@@ -1533,11 +1614,16 @@ $("punch").onclick=function(e){var k=e.target.closest("button[data-pk]");
  if(k&&PK){var v=k.dataset.pk;if(v==="cancel"){PK=null;$("pkv").className="pkv"}else if(v==="ok")pkGo();else{if(v==="c")PK.v="";else if(v==="x")PK.v=PK.v.slice(0,-1);else if(PK.v.length<4)PK.v+=v;pkDraw();if(PK.v.length===4)pkGo()}return}
  var b=e.target.closest("button[data-pu]");if(!b)return;PK={id:b.dataset.pu,n:b.querySelector("b").textContent,inn:b.dataset.pin==="1",need:b.dataset.need==="1",v:""};pkDraw()};
 function schTxt(sch){var t=WD.filter(function(w){return sch[w[0]]&&sch[w[0]].length}).map(function(w){return w[1].slice(1)+" "+sch[w[0]].map(function(g){return g[0]+"–"+g[1]}).join("、")});return t.length?t.join("　"):"尚未排班"}
-function tStaff(){call("getStaff",[],function(d){STF=d.list;SE=null;drawStaff()},bad)}
-function drawStaff(){var h;
- if(!SE){h='<div class="ah"><h2 style="margin:0">員工與預計上班時間</h2><span class="sp"></span><button class="pri" data-sxnew="1">＋ 新增員工</button></div>'+(STF.length?STF.map(function(s){return'<div class="ord"><div class="oh"><span>'+esc(s.n)+(s.on?"":' <span class="tag">已停用</span>')+'</span><span></span></div><p>'+esc(schTxt(s.sch))+'</p><button class="tg" data-sxe="'+esc(s.id)+'">編輯</button> <button class="tg" data-sxt="'+esc(s.id)+'">'+(s.on?"停用":"啟用")+'</button> <button class="tg" data-sxd="'+esc(s.id)+'">刪除</button></div>'}).join(""):'<div class="empty">還沒有員工，請按「新增員工」</div>')+'<p style="color:var(--mute);font-size:15px">每位員工可依「星期」設定一到多個上班時段（例如 11:00–14:00、17:00–21:30），打卡時會用來計算遲到、早退。停用的員工不會出現在打卡頁；刪除員工不會刪除其過去的打卡紀錄。</p>'}
- else{h='<div class="ah"><h2 style="margin:0">'+(SE.id?"編輯員工":"新增員工")+'</h2></div><div class="ah">姓名 <input class="dt" id="sxn" maxlength="20" value="'+esc(SE.n)+'" style="width:180px"> <label><input type="checkbox" id="sxo"'+(SE.on?" checked":"")+'> 在職</label> 打卡 PIN <input class="dt" id="sxp" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字" style="width:110px" value="'+esc(SE.pinNew||"")+'"> <span style="color:var(--mute);font-size:14px">'+(SE.clrPin?"儲存後清除 PIN":SE.pin?"已設定（留空＝不變）":"未設定＝不需 PIN")+"</span>"+(SE.pin&&!SE.clrPin?' <button data-sxclr="1">清除 PIN</button>':"")+'</div><table class="tb">'+WD.map(function(w){var d=w[0],a=SE.sch[d]||[];return"<tr><td><b>"+w[1]+"</b></td><td style=\"text-align:left\">"+a.map(function(g,k){return'<span class="sg"><input type="time" class="dt" data-sxi="'+d+"."+k+'.0" value="'+g[0]+'"> – <input type="time" class="dt" data-sxi="'+d+"."+k+'.1" value="'+g[1]+'"> <button data-sxx="'+d+"."+k+'" aria-label="刪除時段">✕</button></span>'}).join("")+(a.length?"":'<span style="color:var(--mute)">休息　</span>')+'<button data-sxa="'+d+'">＋時段</button></td><td><button data-sxc="'+d+'">複製到全部</button></td></tr>'}).join("")+'</table><div class="ah" style="margin-top:14px"><button data-sxcancel="1">取消</button><button class="pri" data-sxsave="1">儲存</button></div>'}
+function tStaff(){var t=new Date();call("getStaff",[],function(d){STF=d.list;GR=d.grace;SE=null;LE=null;call("listLeaves",[ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-7)),ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()+120))],function(l){LV=l.list;drawStaff()},bad)},bad)}
+function drawStaff(){var h;if(LE){drawLeave();return}
+ if(!SE){h='<div class="ah"><h2 style="margin:0">員工與預計上班時間</h2><span class="sp"></span><button class="pri" data-sxnew="1">＋ 新增員工</button></div>'+(STF.length?STF.map(function(s){return'<div class="ord"><div class="oh"><span>'+esc(s.n)+(s.on?"":' <span class="tag">已停用</span>')+'</span><span></span></div><p>'+esc(schTxt(s.sch))+'</p><button class="tg" data-sxe="'+esc(s.id)+'">編輯</button> <button class="tg" data-sxt="'+esc(s.id)+'">'+(s.on?"停用":"啟用")+'</button> <button class="tg" data-sxd="'+esc(s.id)+'">刪除</button></div>'}).join(""):'<div class="empty">還沒有員工，請按「新增員工」</div>')+leaveHtml()+'<p style="color:var(--mute);font-size:15px">每位員工可依「星期」設定一到多個上班時段（例如 11:00–14:00、17:00–21:30），打卡時會用來計算遲到、早退。停用的員工不會出現在打卡頁；刪除員工不會刪除其過去的打卡紀錄。</p>'}
+ else{h='<div class="ah"><h2 style="margin:0">'+(SE.id?"編輯員工":"新增員工")+'</h2></div><div class="ah">姓名 <input class="dt" id="sxn" maxlength="20" value="'+esc(SE.n)+'" style="width:180px"> <label><input type="checkbox" id="sxo"'+(SE.on?" checked":"")+'> 在職</label> 打卡 PIN <input class="dt" id="sxp" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字" style="width:110px" value="'+esc(SE.pinNew||"")+'"> <span style="color:var(--mute);font-size:14px">'+(SE.clrPin?"儲存後清除 PIN":SE.pin?"已設定（留空＝不變）":"未設定＝不需 PIN，也無法用「輸入 PIN 快速打卡」")+"</span>"+(SE.pin&&!SE.clrPin?' <button data-sxclr="1">清除 PIN</button>':"")+'</div><table class="tb">'+WD.map(function(w){var d=w[0],a=SE.sch[d]||[];return"<tr><td><b>"+w[1]+"</b></td><td style=\"text-align:left\">"+a.map(function(g,k){return'<span class="sg"><input type="time" class="dt" data-sxi="'+d+"."+k+'.0" value="'+g[0]+'"> – <input type="time" class="dt" data-sxi="'+d+"."+k+'.1" value="'+g[1]+'"> <button data-sxx="'+d+"."+k+'" aria-label="刪除時段">✕</button></span>'}).join("")+(a.length?"":'<span style="color:var(--mute)">休息　</span>')+'<button data-sxa="'+d+'">＋時段</button></td><td><button data-sxc="'+d+'">複製到全部</button></td></tr>'}).join("")+'</table><div class="ah" style="margin-top:14px"><button data-sxcancel="1">取消</button><button class="pri" data-sxsave="1">儲存</button></div>'}
  $("tb").innerHTML=h}
+function wdn(d){return"週"+"日一二三四五六".charAt(new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).getDay())}
+function leaveHtml(){return'<h3>單日調整（請假／改班）</h3><div class="ah"><button class="pri" data-lvnew="1">＋ 新增請假／改班</button></div>'+(LV.length?'<table class="tb"><tr><th>日期</th><th>員工</th><th>類型</th><th>內容</th><th></th></tr>'+LV.map(function(r){return"<tr><td>"+r.d.slice(5)+" "+wdn(r.d)+"</td><td>"+esc(r.n)+"</td><td>"+(r.k==="shift"?"改班":"請假")+"</td><td>"+(r.k==="shift"?esc(r.segs.map(function(g){return g[0]+"–"+g[1]}).join("、")):"")+(r.z?" "+esc(r.z):"")+'</td><td><button class="tg" data-lve="'+r.id+'">編輯</button> <button class="tg" data-lvd="'+r.id+'">刪除</button></td></tr>'}).join("")+"</table>":'<div class="empty">近期沒有請假或改班</div>')+'<h3>遲到／早退寬限</h3><div class="ah">超過預計時間 <input class="dt" id="grc" type="number" min="0" max="60" value="'+GR+'" style="width:80px"> 分鐘以上才算遲到或早退 <button class="pri" data-grsave="1">儲存</button></div>'}
+function drawLeave(){var E=LE;$("tb").innerHTML='<div class="ah"><h2 style="margin:0">'+(E.id?"編輯":"新增")+'請假／改班</h2></div><div class="ah" style="flex-wrap:wrap">員工 <select class="dt" id="lvs">'+(E.s?"":'<option value="">請選擇員工</option>')+STF.filter(function(s){return s.on||s.id===E.s}).map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===E.s?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+'</select> 日期 <input type="date" class="dt" id="lvd" value="'+E.d+'"> 類型 <select class="dt" id="lvk"><option value="leave"'+(E.k==="leave"?" selected":"")+'>請假（當天不算未打卡）</option><option value="shift"'+(E.k==="shift"?" selected":"")+'>改班（當天改用下列時段）</option></select></div>'+(E.k==="shift"?'<div class="ah" style="flex-wrap:wrap">'+E.segs.map(function(g,i){return'<span class="sg"><input type="time" class="dt" data-lvi="'+i+'.0" value="'+g[0]+'"> – <input type="time" class="dt" data-lvi="'+i+'.1" value="'+g[1]+'"> <button data-lvx="'+i+'">✕</button></span>'}).join("")+'<button data-lva="1">＋時段</button></div>':"")+'<div class="ah">事由 <input class="dt" id="lvz" maxlength="60" value="'+esc(E.z)+'" placeholder="例如：病假、公假" style="flex:1;max-width:420px"></div><div class="ah"><button data-lvcancel="1">取消</button><button class="pri" data-lvsave="1">儲存</button></div>'}
+function syncLE(){var s=$("lvs"),d=$("lvd"),k=$("lvk"),z=$("lvz");if(s)LE.s=s.value;if(d)LE.d=d.value;if(k)LE.k=k.value;if(z)LE.z=z.value}
+$("admin").addEventListener("change",function(e){var t=e.target;if(!LE)return;if(t.id==="lvk"){syncLE();if(LE.k==="shift"&&!LE.segs.length)LE.segs=[["11:00","14:00"]];drawStaff()}else if(t.dataset&&t.dataset.lvi){var p=t.dataset.lvi.split(".");LE.segs[+p[0]][+p[1]]=t.value}});
 function syncSE(){var n=$("sxn");if(n)SE.n=n.value;var pp=$("sxp");if(pp)SE.pinNew=pp.value;var o=$("sxo");if(o)SE.on=o.checked}
 $("admin").addEventListener("change",function(e){var t=e.target;if(!SE||!t.dataset||!t.dataset.sxi)return;var p=t.dataset.sxi.split(".");SE.sch[p[0]][+p[1]][+p[2]]=t.value});
 $("admin").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var D=b.dataset;
@@ -1551,21 +1637,51 @@ $("admin").addEventListener("click",function(e){var b=e.target.closest("button")
  else if(D.sxx){syncSE();var q=D.sxx.split(".");SE.sch[q[0]].splice(+q[1],1);drawStaff()}
  else if(D.sxc){syncSE();var src=JSON.stringify(SE.sch[D.sxc]||[]);for(var i=0;i<7;i++)SE.sch[i]=JSON.parse(src);drawStaff()}
  else if(D.sxsave){syncSE();call("saveStaff",[{id:SE.id,n:SE.n,on:SE.on,sch:SE.sch,pin:SE.pinNew,clrPin:SE.clrPin}],tStaff,function(m){alert(m)})}
+ else if(D.lvnew){LE={id:"",s:"",d:ymd(new Date()),k:"leave",segs:[],z:""};drawStaff()}
+ else if(D.lve){LE=JSON.parse(JSON.stringify(LV.filter(function(x){return x.id===D.lve})[0]));drawStaff()}
+ else if(D.lvd){if(confirm("確定刪除這筆請假／改班？"))call("deleteLeave",[D.lvd],tStaff)}
+ else if(D.lvcancel)tStaff();
+ else if(D.lva){syncLE();LE.segs.push(LE.segs.length?["17:00","21:00"]:["11:00","14:00"]);drawStaff()}
+ else if(D.lvx){syncLE();LE.segs.splice(+D.lvx,1);drawStaff()}
+ else if(D.lvsave){syncLE();call("saveLeave",[LE],tStaff,function(m){alert(m)})}
+ else if(D.grsave){call("setGrace",[$("grc").value],tStaff,function(m){alert(m)})}
  else if(D.axp){var td=new Date(),f,t;if(D.axp==="today"){f=t=ymd(td)}else if(D.axp==="week"){var w=(td.getDay()+6)%7;f=ymd(new Date(td.getFullYear(),td.getMonth(),td.getDate()-w));t=ymd(td)}else if(D.axp==="month"){f=ymd(new Date(td.getFullYear(),td.getMonth(),1));t=ymd(td)}else{f=ymd(new Date(td.getFullYear(),td.getMonth()-1,1));t=ymd(new Date(td.getFullYear(),td.getMonth(),0))}AT.from=f;AT.to=t;AT.edit=null;tAtt(true)}
  else if(D.axq){AT.from=$("af").value;AT.to=$("at").value;AT.sid=$("as").value;if(!AT.from||!AT.to||AT.from>AT.to){alert("請選擇正確的日期範圍");return}AT.edit=null;tAtt(true)}
- else if(D.axnew){AT.edit={id:"",s:AT.sid||"",i:AT.to+"T12:00",o:""};tAtt(true)}
- else if(D.axe){var r=AT.recs.filter(function(x){return x.id===D.axe})[0];AT.edit={id:r.id,s:r.s,i:r.i.replace(" ","T"),o:r.o.replace(" ","T")};tAtt(true)}
+ else if(D.axnew){AT.edit={id:"",s:AT.sid||"",i:AT.to+"T12:00",o:"",z:""};tAtt(true)}
+ else if(D.axe){var r=AT.recs.filter(function(x){return x.id===D.axe})[0];AT.edit={id:r.id,s:r.s,i:r.i.replace(" ","T"),o:r.o.replace(" ","T"),z:r.z||""};tAtt(true)}
  else if(D.axd){if(confirm("確定刪除這筆打卡紀錄？"))call("deletePunch",[D.axd],function(){tAtt(true)})}
  else if(D.axcancel){AT.edit=null;tAtt(true)}
- else if(D.axsave){var E=AT.edit;E.s=$("aes").value;E.i=$("aei").value;E.o=$("aeo").value;call("savePunch",[E],function(){AT.edit=null;tAtt(true)},function(m){alert(m)})}});
+ else if(D.axsave){var E=AT.edit;E.s=$("aes").value;E.i=$("aei").value;E.o=$("aeo").value;E.z=$("aez").value;call("savePunch",[E],function(){AT.edit=null;tAtt(true)},function(m){alert(m)})}});
 function tAtt(keep){if(!keep||!AT.from){var td=new Date();AT.from=ymd(new Date(td.getFullYear(),td.getMonth(),1));AT.to=ymd(td);AT.edit=null}
  call("getStaff",[],function(sd){STF=sd.list;call("listPunches",[AT.from,AT.to,AT.sid],function(d){AT.recs=d.recs;
   var h='<div class="ah" style="flex-wrap:wrap"><button data-axp="today">今天</button><button data-axp="week">本週</button><button data-axp="month">本月</button><button data-axp="last">上月</button><input type="date" class="dt" id="af" value="'+AT.from+'"> ～ <input type="date" class="dt" id="at" value="'+AT.to+'"><select class="dt" id="as"><option value="">全部員工</option>'+STF.map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===AT.sid?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+'</select><button class="pri" data-axq="1">查詢</button><span class="sp"></span><button data-axnew="1">＋ 補登打卡</button></div>';
-  if(AT.edit){var E=AT.edit;h+='<div class="ord"><div class="oh"><span>'+(E.id?"編輯打卡紀錄":"補登打卡")+'</span><span></span></div><div class="ah" style="flex-wrap:wrap;margin:6px 0"><select class="dt" id="aes">'+(E.s?"":'<option value="">請選擇員工</option>')+STF.map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===E.s?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+'</select> 上班 <input type="datetime-local" class="dt" id="aei" value="'+E.i+'"> 下班 <input type="datetime-local" class="dt" id="aeo" value="'+E.o+'"> <button data-axcancel="1">取消</button><button class="pri" data-axsave="1">儲存</button></div><p style="margin:0;color:var(--mute);font-size:14px">忘記打下班時，下班時間可先留空，之後再補。</p></div>'}
-  h+="<h3>工時統計</h3>"+(d.sum.length?'<table class="tb"><tr><th>員工</th><th>出勤次數</th><th>總工時</th><th>遲到</th><th>早退</th></tr>'+d.sum.map(function(m){return"<tr><td>"+esc(m.n)+"</td><td>"+m.cnt+"</td><td>"+hm(m.mins)+"</td><td>"+(m.lateC?m.lateC+" 次／"+m.lateM+" 分":"—")+"</td><td>"+(m.earlyC?m.earlyC+" 次／"+m.earlyM+" 分":"—")+"</td></tr>"}).join("")+"</table>":'<div class="empty">這段期間沒有打卡紀錄</div>');
-  h+=d.recs.length?"<h3>打卡明細</h3>"+'<table class="tb"><tr><th>日期</th><th>員工</th><th>預計</th><th>上班</th><th>下班</th><th>工時</th><th>狀況</th><th></th></tr>'+d.recs.map(function(r){var st=[];if(r.st)st.push(r.st);if(r.late>0)st.push("遲到 "+r.late+" 分");if(r.early>0)st.push("早退 "+r.early+" 分");if(r.off)st.push("非排班");return"<tr><td>"+r.i.slice(5,10)+"</td><td>"+esc(r.n)+"</td><td>"+(r.exp||"—")+"</td><td>"+r.i.slice(11)+"</td><td>"+(r.o?(r.o.slice(0,10)===r.i.slice(0,10)?r.o.slice(11):r.o.slice(5)):"—")+"</td><td>"+(r.o?hm(r.mins):"—")+"</td><td>"+esc(st.join("、"))+'</td><td><button class="tg" data-axe="'+r.id+'">編輯</button> <button class="tg" data-axd="'+r.id+'">刪除</button></td></tr>'}).join("")+"</table>":"";
+  if(AT.edit){var E=AT.edit;h+='<div class="ord"><div class="oh"><span>'+(E.id?"編輯打卡紀錄":"補登打卡")+'</span><span></span></div><div class="ah" style="flex-wrap:wrap;margin:6px 0"><select class="dt" id="aes">'+(E.s?"":'<option value="">請選擇員工</option>')+STF.map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===E.s?" selected":"")+">"+esc(s.n)+"</option>"}).join("")+'</select> 上班 <input type="datetime-local" class="dt" id="aei" value="'+E.i+'"> 下班 <input type="datetime-local" class="dt" id="aeo" value="'+E.o+'"> 備註 <input class="dt" id="aez" maxlength="60" placeholder="例如：經店長同意" value="'+esc(E.z||"")+'"> <button data-axcancel="1">取消</button><button class="pri" data-axsave="1">儲存</button></div><p style="margin:0;color:var(--mute);font-size:14px">忘記打下班時，下班時間可先留空，之後再補。</p></div>'}
+  h+="<h3>工時統計</h3>"+(d.sum.length?'<table class="tb"><tr><th>員工</th><th>出勤次數</th><th>總工時</th><th>遲到</th><th>早退</th><th>未打卡</th><th>請假</th></tr>'+d.sum.map(function(m){return"<tr><td>"+esc(m.n)+"</td><td>"+m.cnt+"</td><td>"+hm(m.mins)+"</td><td>"+(m.lateC?m.lateC+" 次／"+m.lateM+" 分":"—")+"</td><td>"+(m.earlyC?m.earlyC+" 次／"+m.earlyM+" 分":"—")+"</td><td>"+(m.absC?'<span style="color:var(--red);font-weight:700">'+m.absC+" 次</span>":"—")+"</td><td>"+(m.leaveD?m.leaveD+" 天":"—")+"</td></tr>"}).join("")+"</table>":'<div class="empty">這段期間沒有紀錄</div>');
+  var rows=[];
+  d.recs.forEach(function(r){var st=[];if(r.st)st.push(r.st);if(r.late>0)st.push("遲到 "+r.late+" 分");if(r.early>0)st.push("早退 "+r.early+" 分");if(r.off)st.push("非排班");if(r.leave)st.push("請假日有打卡");if(r.z)st.push("備註："+r.z);
+   rows.push({k:r.i,h:"<tr><td>"+r.i.slice(5,10)+"</td><td>"+esc(r.n)+"</td><td>"+(r.exp||"—")+"</td><td>"+r.i.slice(11)+"</td><td>"+(r.o?(r.o.slice(0,10)===r.i.slice(0,10)?r.o.slice(11):r.o.slice(5)):"—")+"</td><td>"+(r.o?hm(r.mins):"—")+"</td><td>"+esc(st.join("、"))+'</td><td><button class="tg" data-axe="'+r.id+'">編輯</button> <button class="tg" data-axd="'+r.id+'">刪除</button></td></tr>'})});
+  d.abs.forEach(function(r){rows.push({k:r.d+" "+r.exp.slice(0,5),h:"<tr><td>"+r.d.slice(5)+"</td><td>"+esc(r.n)+"</td><td>"+esc(r.exp)+"</td><td>—</td><td>—</td><td>—</td><td style=\"color:var(--red);font-weight:700\">未打卡</td><td></td></tr>"})});
+  d.leaves.forEach(function(r){rows.push({k:r.d+" 00:00",h:"<tr><td>"+r.d.slice(5)+"</td><td>"+esc(r.n)+"</td><td>請假</td><td>—</td><td>—</td><td>—</td><td>"+esc(r.z||"請假")+"</td><td></td></tr>"})});
+  rows.sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:0});
+  h+=rows.length?"<h3>打卡明細</h3>"+'<table class="tb"><tr><th>日期</th><th>員工</th><th>預計</th><th>上班</th><th>下班</th><th>工時</th><th>狀況</th><th></th></tr>'+rows.map(function(x){return x.h}).join("")+"</table>":"";
   $("tb").innerHTML=h},bad)},bad)}
 
+var QP=null,QT=null,QI=null,QLOGIN=false;
+function qpOpen(fromLogin){QLOGIN=!!fromLogin;QP={v:"",st:"pin",d:null,msg:""};qpDraw();clearInterval(QI);QI=setInterval(function(){var c=$("qpc");if(!c){clearInterval(QI);return}var d=new Date();c.textContent=d2(d.getHours())+":"+d2(d.getMinutes())+":"+d2(d.getSeconds())},1000)}
+function qpClose(){QP=null;clearTimeout(QT);clearInterval(QI);$("qp").className="qp";$("qp").innerHTML=""}
+function qpReset(){clearTimeout(QT);if(QP){QP.v="";QP.st="pin";QP.d=null;qpDraw()}}
+function qpDraw(){var d=new Date(),h='<div class="qpb"><div class="qpt">員工打卡</div><div class="qpc" id="qpc">'+d2(d.getHours())+":"+d2(d.getMinutes())+":"+d2(d.getSeconds())+"</div>";
+ if(QP.st==="pin"){h+='<div class="pkd">'+[0,1,2,3].map(function(i){return'<i class="'+(i<QP.v.length?"f":"")+'"></i>'}).join("")+'</div><div class="pke">'+esc(QP.msg||"請輸入你的 4 位數打卡 PIN")+'</div><div class="pkp">'+["1","2","3","4","5","6","7","8","9","c","0","x"].map(function(k){return'<button data-qk="'+k+'">'+(k==="c"?"清除":k==="x"?"⌫":k)+"</button>"}).join("")+"</div>"}
+ else if(QP.st==="confirm"){var f=QP.d,a=f.action==="in"?"上班":"下班";h+='<div class="qpn">'+esc(f.n)+'</div><div class="qpa">要 <b>'+a+'打卡</b> 嗎？</div><div class="qps">'+(f.leave?"今日請假":f.segs.length?"今日預計 "+esc(f.segs.join("、")):"今日未排班")+(f.since?"　上班時間 "+f.since:"")+(f.stale?"　⚠ 上次未打下班":"")+'</div><button class="pkok" data-qk="ok">確認'+a+'</button><button class="pkc" data-qk="no">不是我</button>'}
+ else{h+='<div class="qpd">✓</div><div class="qpn">'+esc(QP.msg)+"</div>"}
+ if(QP.st!=="done")h+='<button class="pkc" data-qk="close">'+(QLOGIN?"返回登入":"返回")+"</button>";
+ $("qp").innerHTML=h+"</div>";$("qp").className="qp show"}
+function qpLookup(){var p=QP.v;call("punchLookup",[p],function(r){QP.d=r;QP.st="confirm";qpDraw();clearTimeout(QT);QT=setTimeout(qpReset,20000)},function(m){QP.v="";QP.msg=m;qpDraw();clearTimeout(QT);QT=setTimeout(function(){if(QP&&QP.st==="pin"){QP.msg="";qpDraw()}},3000)},true)}
+function qpGo(){var p=QP.v,f=QP.d;clearTimeout(QT);call("punchByPin",[p],function(r){QP.st="done";QP.msg=f.n+"　"+r.time+(r.action==="in"?" 上班打卡成功":" 下班打卡成功（本次 "+hm(r.mins)+"）");qpDraw();QT=setTimeout(qpReset,4000)},function(m){QP.v="";QP.st="pin";QP.msg=m;qpDraw()},true)}
+$("qp").onclick=function(e){var k=e.target.closest("button[data-qk]");if(!k||!QP)return;var v=k.dataset.qk;
+ if(v==="close")qpClose();else if(v==="no")qpReset();else if(v==="ok")qpGo();
+ else if(QP.st==="pin"){QP.msg="";if(v==="c")QP.v="";else if(v==="x")QP.v=QP.v.slice(0,-1);else if(QP.v.length<4)QP.v+=v;qpDraw();if(QP.v.length===4)qpLookup()}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-qp]");if(b)qpOpen(b.dataset.qp==="login")});
 function tHelp(){$("tb").innerHTML='<div class="ah"><span class="sp"></span><a href="help.html" target="_blank">單獨開啟</a></div><iframe src="help.html" style="width:100%;height:calc(100vh - 190px);min-height:400px;border:0;border-radius:10px;background:#fff"></iframe>'}
 function tSet(){call("getSettings",[],function(d){var pm=function(k,t,x){return'<button data-pm="'+k+'" class="'+(d.payMode===k?"on":"")+'">'+t+"<small>"+x+"</small></button>"};$("tb").innerHTML='<h3>結帳方式</h3><div class="seg">'+pm("after","餐後結帳","先出餐，客人吃完再到櫃台結帳")+pm("before","餐前結帳","先收款，收款後訂單才送到廚房")+'</div><p style="color:var(--mute);font-size:15px">切換後只影響新訂單；已送出但尚未付款的訂單，仍需先收款。</p><h3>午市／晚市分界</h3><div class="pwf"><label>晚市開始時間<input id="sp" type="time" value="'+esc(d.shiftSplit||"16:00")+'"></label><button id="spSave">儲存</button></div><h3>登入密碼</h3><div class="pwf"><label>新密碼（6–8 位數字）<input id="pb" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="輸入新密碼" autocomplete="new-password"></label><button id="aSave">更改密碼</button></div><h3>資料備份</h3><div class="pwf"><button id="bkExp">匯出備份檔</button><button id="bkImpBtn">匯入備份檔</button><button id="bkPaste">貼上備份文字</button><button id="bkSnaps">自動備份紀錄</button><input type="file" id="bkImp" accept=".json,application/json" hidden></div><p style="color:var(--mute);font-size:15px">資料會存在這台裝置並同步到雲端（訂單、菜單、桌位、密碼）。仍建議每天結帳後按「匯出備份檔」，存到「檔案」App 或 iCloud。換裝置時，在新裝置按「匯入備份檔」即可。</p>'},bad)}
 $("admin").oninput=function(e){var id=e.target.id,t=ET[es];
