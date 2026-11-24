@@ -94,7 +94,7 @@ body[data-v="login"] #app,body[data-v="admin"] #app,body[data-v="map"] #app,body
 #punch{display:none;height:calc(100% - var(--tb));overflow:auto;padding:16px 20px}body[data-v="punch"] #punch{display:block}
 .pclk{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:10px}
 .pc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:16px;border:3px solid var(--line);background:var(--surf);min-height:150px}.pc b{font-size:24px}.pc span,.pc em{font-style:normal;color:var(--mute);font-size:15px}.pc i{margin-top:auto;font-style:normal;font-weight:800;text-align:center;padding:10px;border-radius:10px;background:var(--red);color:#fff;font-size:18px}.pc.in{border-color:#12946f}.pc.in em{color:#12946f;font-weight:700}.pc.in i{background:#12946f}
-.pmsg{background:#12946f;color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:12px}.sg{display:inline-flex;align-items:center;gap:6px;margin:3px 14px 3px 0}.sg button{padding:6px 10px;border-radius:8px;border:2px solid var(--line)}#tb button[data-sxa],#tb button[data-sxc]{padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surf)}
+.pmsg{background:#12946f;color:#fff;padding:18px 20px;border-radius:14px;font-weight:800;font-size:24px;margin-bottom:14px}.pkv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;align-items:center;justify-content:center;padding:16px}.pkv.show{display:flex}.pkb{background:var(--surf);border-radius:20px;padding:22px;width:min(380px,100%);text-align:center}.pkb h2{margin:0 0 4px;font-size:26px}.pkb p{margin:0 0 10px;color:var(--mute)}.pkd{display:flex;gap:14px;justify-content:center;margin:8px 0}.pkd i{width:20px;height:20px;border-radius:50%;border:3px solid var(--line)}.pkd i.f{background:var(--red);border-color:var(--red)}.pke{min-height:26px;color:var(--red);font-weight:700}.pkp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.pkp button{height:64px;border-radius:14px;border:2px solid var(--line);font-size:26px;font-weight:800;background:var(--bg)}.pkok{width:100%;height:64px;border-radius:14px;background:#12946f;color:#fff;font-size:22px;font-weight:800;margin:8px 0}.pkc{margin-top:6px;padding:10px 24px;border-radius:12px;border:2px solid var(--line);font-weight:700}.sg{display:inline-flex;align-items:center;gap:6px;margin:3px 14px 3px 0}.sg button{padding:6px 10px;border-radius:8px;border:2px solid var(--line)}#tb button[data-sxa],#tb button[data-sxc]{padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surf)}
 #login,#admin{display:none}
 body[data-v="login"] #login{display:flex}
 body[data-v="admin"] #admin{display:block}
@@ -954,7 +954,7 @@ function cleanSch_(sch) {
 function getStaff(token) {
   var a = auth_(token); if (a.err) return a;
   var M = staffMap_();
-  return { list: Object.keys(M).map(function (k) { return { id: k, n: M[k].n, on: M[k].on ? 1 : 0, sch: M[k].sch || {}, t: M[k].t || 0 }; })
+  return { list: Object.keys(M).map(function (k) { return { id: k, n: M[k].n, on: M[k].on ? 1 : 0, sch: M[k].sch || {}, t: M[k].t || 0, pin: M[k].pw ? 1 : 0 }; })
     .sort(function (x, y) { return x.t - y.t || (x.n < y.n ? -1 : 1); }) };
 }
 function saveStaff(token, st) {
@@ -964,8 +964,10 @@ function saveStaff(token, st) {
   var M = staffMap_(), k;
   for (k in M) if (k !== st.id && M[k].n === n) return { err: '已有同名的員工' };
   var c = cleanSch_(st.sch); if (c.err) return c;
-  var id = st.id && M[st.id] ? st.id : id_();
-  M[id] = { n: n, on: st.on === false || st.on === 0 ? 0 : 1, sch: c.sch, t: M[id] ? (M[id].t || Date.now()) : Date.now() };
+  var pin = String(st.pin || '').trim();
+  if (pin && !/^\d{4}$/.test(pin)) return { err: '打卡 PIN 需為 4 位數字' };
+  var id = st.id && M[st.id] ? st.id : id_(), oldPw = M[id] ? (M[id].pw || '') : '';
+  M[id] = { n: n, on: st.on === false || st.on === 0 ? 0 : 1, sch: c.sch, t: M[id] ? (M[id].t || Date.now()) : Date.now(), pw: pin ? hash(pin) : (st.clrPin ? '' : oldPw) };
   return { ok: true, id: id };
 }
 function deleteStaff(token, id) {
@@ -992,10 +994,11 @@ function evalPunch_(S, r) {
   if (r.o) o.mins = Math.max(0, Math.round((tms_(r.o) - tms_(r.i)) / 60000)); else o.st = openState_(r);
   return o;
 }
-function punch(token, sid) {
+function punch(token, sid, pin) {
   var a = auth_(token); if (a.err) return a;
   var S = staffMap_()[sid]; if (!S) return { err: '找不到這位員工' };
   if (!S.on) return { err: '這位員工已停用' };
+  if (S.pw && hash(String(pin || '')) !== S.pw) return { err: 'PIN 錯誤，請再試一次' };
   var now = nowM_(), P = punchMap_(), ok = openPunch_(sid);
   if (ok && openState_(P[ok]) === '上班中') {
     if (now < P[ok].i) now = P[ok].i;
@@ -1010,7 +1013,7 @@ function getPunchBoard(token) {
   var list = Object.keys(M).filter(function (s) { return M[s].on; }).sort(function (x, y) { return (M[x].t || 0) - (M[y].t || 0); }).map(function (s) {
     var o = openPunch_(s), r = o ? P[o] : null, inn = !!(r && openState_(r) === '上班中');
     return { id: s, n: M[s].n, segs: ((M[s].sch || {})[dow] || []).map(function (g) { return g[0] + '–' + g[1]; }),
-      state: inn ? 'in' : 'out', since: inn ? r.i.slice(5, 16) : '', late: inn ? evalPunch_(M[s], r).late : 0, stale: !!(r && !inn) };
+      need: M[s].pw ? 1 : 0, state: inn ? 'in' : 'out', since: inn ? r.i.slice(5, 16) : '', late: inn ? evalPunch_(M[s], r).late : 0, stale: !!(r && !inn) };
   });
   var recs = [];
   for (k in P) if (P[k].i.slice(0, 10) === today) { var e = evalPunch_(M[P[k].s], P[k]); recs.push({ n: M[P[k].s] ? M[P[k].s].n : P[k].n, i: P[k].i.slice(11), o: P[k].o ? P[k].o.slice(11) : '', mins: e.mins, late: e.late, st: e.st }); }
@@ -1379,8 +1382,8 @@ function setV(v){document.body.dataset.v=v;drawTabs()}
 function dots(){var n=Math.max(6,pin.length),h="";for(var i=0;i<n;i++)h+='<i class="'+(i<pin.length?"f":"")+'"></i>';$("dots").innerHTML=h;$("dots").setAttribute("aria-label","已輸入 "+pin.length+" 位")}
 function press(k){if(k==="x")pin=pin.slice(0,-1);else if(k==="c")pin="";else if(pin.length<8)pin+=k;$("err").textContent="";dots()}
 function loginUI(){sel="f";pin="";var pad="";["1","2","3","4","5","6","7","8","9","c","0","x"].forEach(function(k){pad+='<button data-k="'+k+'"'+(k==="c"||k==="x"?' class="fn"':"")+' aria-label="'+(k==="c"?"清除":k==="x"?"退格":k)+'">'+(k==="c"?"清除":k==="x"?"⌫":k)+"</button>"});
- $("login").innerHTML='<div class="lg"><h2>鮮味愛喝湯</h2><p style="text-align:center;margin:8px 0 0;font-size:24px;font-weight:800">請輸入密碼</p><div class="dots" id="dots" role="status"></div><div class="err" id="err"></div><div class="pad">'+pad+'</div><button class="go" id="lg">登入</button><p id="ver" style="text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0">版本 v34</p><p id="syncL" class="syncb" style="text-align:center;margin:2px 0 0"></p></div>';dots();showVer();drawSync()}
-function showVer(){var e=$("ver");if(!e||!window.caches)return;caches.keys().then(function(k){k=k.filter(function(x){return x.indexOf("freshpot-")===0});if(k.length)e.textContent="版本 v34 · 快取 "+k.sort().pop()}).catch(function(){})}
+ $("login").innerHTML='<div class="lg"><h2>鮮味愛喝湯</h2><p style="text-align:center;margin:8px 0 0;font-size:24px;font-weight:800">請輸入密碼</p><div class="dots" id="dots" role="status"></div><div class="err" id="err"></div><div class="pad">'+pad+'</div><button class="go" id="lg">登入</button><p id="ver" style="text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0">版本 v35</p><p id="syncL" class="syncb" style="text-align:center;margin:2px 0 0"></p></div>';dots();showVer();drawSync()}
+function showVer(){var e=$("ver");if(!e||!window.caches)return;caches.keys().then(function(k){k=k.filter(function(x){return x.indexOf("freshpot-")===0});if(k.length)e.textContent="版本 v35 · 快取 "+k.sort().pop()}).catch(function(){})}
 var SYS={st:"loading",pending:0};
 function drawSync(){var t=SYS.st,x=SYS.pending,tx,cl;
  if(t==="ok"){tx=x?"☁ 上傳中 "+x:"☁ 已同步";cl="ok"}else if(t==="offline"){tx=x?"☁ 離線中（待上傳 "+x+"）":"☁ 離線中（連線後自動同步）";cl="wait"}else if(t==="nologin"){tx="☁ 未登入雲端";cl="bad"}else if(t==="error"){tx="☁ 同步異常";cl="bad"}else{tx="☁ 連線中…";cl="wait"}
@@ -1515,32 +1518,39 @@ function tMenu(){call("getMenuAdmin",[],function(d){MA=d;var names=d.cats.map(fu
 /* ---------- 打卡／員工排班／出勤紀錄 ---------- */
 var PT=null,SE=null,STF=[],AT={from:"",to:"",sid:"",edit:null},WD=[[1,"週一"],[2,"週二"],[3,"週三"],[4,"週四"],[5,"週五"],[6,"週六"],[0,"週日"]];
 function hm(m){return m>=60?Math.floor(m/60)+" 小時"+(m%60?" "+m%60+" 分":""):m+" 分"}
-function renderPunch(){$("punch").innerHTML='<div class="ah"><h1>員工打卡</h1><span class="sp"></span><span id="pclk" class="pclk"></span></div><div id="pbody"><div class="empty">載入中…</div></div>';pLoad();clearInterval(PT);var f=function(){var e=$("pclk");if(!e||document.body.dataset.v!=="punch"){clearInterval(PT);return}var d=new Date();e.textContent=d2(d.getHours())+":"+d2(d.getMinutes())+":"+d2(d.getSeconds())};f();PT=setInterval(f,1000)}
+function renderPunch(){$("punch").innerHTML='<div class="ah"><h1>員工打卡</h1><span class="sp"></span><span id="pclk" class="pclk"></span></div><div id="pbody"><div class="empty">載入中…</div></div><div id="pkv" class="pkv"></div>';pLoad();clearInterval(PT);var f=function(){var e=$("pclk");if(!e||document.body.dataset.v!=="punch"){clearInterval(PT);return}var d=new Date();e.textContent=d2(d.getHours())+":"+d2(d.getMinutes())+":"+d2(d.getSeconds())};f();PT=setInterval(f,1000)}
 function pLoad(msg){call("getPunchBoard",[],function(d){var h=msg?'<div class="pmsg">'+esc(msg)+"</div>":"";
- h+=d.staff.length?'<div class="pg">'+d.staff.map(function(s){var inn=s.state==="in";return'<button class="pc'+(inn?" in":"")+'" data-pu="'+esc(s.id)+'" data-pin="'+(inn?1:0)+'"><b>'+esc(s.n)+"</b><span>"+(s.segs.length?"今日 "+esc(s.segs.join("、")):"今日未排班")+"</span><em>"+(inn?"● 上班中（"+esc(s.since)+"）"+(s.late>0?" 遲到 "+s.late+" 分":""):(s.stale?"⚠ 上次未打下班":"尚未上班"))+"</em><i>"+(inn?"下班打卡":"上班打卡")+"</i></button>"}).join("")+"</div>":'<div class="empty">尚未建立員工<br>請到「後台 → 員工排班」新增</div>';
+ h+=d.staff.length?'<div class="pg">'+d.staff.map(function(s){var inn=s.state==="in";return'<button class="pc'+(inn?" in":"")+'" data-pu="'+esc(s.id)+'" data-pin="'+(inn?1:0)+'" data-need="'+(s.need?1:0)+'"><b>'+esc(s.n)+"</b><span>"+(s.segs.length?"今日 "+esc(s.segs.join("、")):"今日未排班")+"</span><em>"+(inn?"● 上班中（"+esc(s.since)+"）"+(s.late>0?" 遲到 "+s.late+" 分":""):(s.stale?"⚠ 上次未打下班":"尚未上班"))+"</em><i>"+(inn?"下班打卡":"上班打卡")+"</i></button>"}).join("")+"</div>":'<div class="empty">尚未建立員工<br>請到「後台 → 員工排班」新增</div>';
  h+="<h3>今日打卡紀錄</h3>"+(d.recs.length?'<table class="tb"><tr><th>員工</th><th>上班</th><th>下班</th><th>工時</th><th>狀況</th></tr>'+d.recs.map(function(r){return"<tr><td>"+esc(r.n)+"</td><td>"+r.i+"</td><td>"+(r.o||"—")+"</td><td>"+(r.o?hm(r.mins):"—")+"</td><td>"+(r.st||"")+(r.late>0?" 遲到 "+r.late+" 分":"")+"</td></tr>"}).join("")+"</table>":'<div class="empty">今天還沒有人打卡</div>');
  var b=$("pbody");if(b)b.innerHTML=h},function(m){var b=$("pbody");if(b)b.innerHTML='<div class="empty">'+esc(m)+"</div>"})}
-$("punch").onclick=function(e){var b=e.target.closest("button[data-pu]");if(!b||b.disabled)return;var n=b.querySelector("b").textContent,inn=b.dataset.pin==="1",d=new Date();
- if(!confirm(n+" "+(inn?"下班":"上班")+"打卡？\n現在時間 "+d2(d.getHours())+":"+d2(d.getMinutes())))return;
- b.disabled=true;call("punch",[b.dataset.pu],function(r){pLoad(n+(r.action==="in"?" 上班打卡成功 ":" 下班打卡成功 ")+r.time+(r.action==="out"?"（本次 "+hm(r.mins)+"）":""))},function(m){alert(m);pLoad()})};
+var PK=null,PKT=null;
+function pkDraw(err){var d=new Date(),h='<div class="pkb"><h2>'+esc(PK.n)+" "+(PK.inn?"下班":"上班")+'打卡</h2><p>現在 '+d2(d.getHours())+":"+d2(d.getMinutes())+"</p>";
+ if(PK.need){h+='<div class="pkd">'+[0,1,2,3].map(function(i){return'<i class="'+(i<PK.v.length?"f":"")+'"></i>'}).join("")+'</div><div class="pke">'+esc(err||"請輸入 4 位數 PIN")+'</div><div class="pkp">'+["1","2","3","4","5","6","7","8","9","c","0","x"].map(function(k){return'<button data-pk="'+k+'">'+(k==="c"?"清除":k==="x"?"⌫":k)+"</button>"}).join("")+"</div>"}
+ else h+='<button class="pkok" data-pk="ok">確認'+(PK.inn?"下班":"上班")+"</button>";
+ $("pkv").innerHTML=h+'<button class="pkc" data-pk="cancel">取消</button></div>';$("pkv").className="pkv show"}
+function pkGo(){var P=PK;call("punch",[P.id,P.v],function(r){PK=null;$("pkv").className="pkv";pLoad("✓ "+P.n+" "+r.time+(r.action==="in"?" 上班打卡成功":" 下班打卡成功（本次 "+hm(r.mins)+"）"));clearTimeout(PKT);PKT=setTimeout(function(){var m=document.querySelector("#pbody .pmsg");if(m)m.remove()},4000)},function(m){P.v="";pkDraw(m)})}
+$("punch").onclick=function(e){var k=e.target.closest("button[data-pk]");
+ if(k&&PK){var v=k.dataset.pk;if(v==="cancel"){PK=null;$("pkv").className="pkv"}else if(v==="ok")pkGo();else{if(v==="c")PK.v="";else if(v==="x")PK.v=PK.v.slice(0,-1);else if(PK.v.length<4)PK.v+=v;pkDraw();if(PK.v.length===4)pkGo()}return}
+ var b=e.target.closest("button[data-pu]");if(!b)return;PK={id:b.dataset.pu,n:b.querySelector("b").textContent,inn:b.dataset.pin==="1",need:b.dataset.need==="1",v:""};pkDraw()};
 function schTxt(sch){var t=WD.filter(function(w){return sch[w[0]]&&sch[w[0]].length}).map(function(w){return w[1].slice(1)+" "+sch[w[0]].map(function(g){return g[0]+"–"+g[1]}).join("、")});return t.length?t.join("　"):"尚未排班"}
 function tStaff(){call("getStaff",[],function(d){STF=d.list;SE=null;drawStaff()},bad)}
 function drawStaff(){var h;
  if(!SE){h='<div class="ah"><h2 style="margin:0">員工與預計上班時間</h2><span class="sp"></span><button class="pri" data-sxnew="1">＋ 新增員工</button></div>'+(STF.length?STF.map(function(s){return'<div class="ord"><div class="oh"><span>'+esc(s.n)+(s.on?"":' <span class="tag">已停用</span>')+'</span><span></span></div><p>'+esc(schTxt(s.sch))+'</p><button class="tg" data-sxe="'+esc(s.id)+'">編輯</button> <button class="tg" data-sxt="'+esc(s.id)+'">'+(s.on?"停用":"啟用")+'</button> <button class="tg" data-sxd="'+esc(s.id)+'">刪除</button></div>'}).join(""):'<div class="empty">還沒有員工，請按「新增員工」</div>')+'<p style="color:var(--mute);font-size:15px">每位員工可依「星期」設定一到多個上班時段（例如 11:00–14:00、17:00–21:30），打卡時會用來計算遲到、早退。停用的員工不會出現在打卡頁；刪除員工不會刪除其過去的打卡紀錄。</p>'}
- else{h='<div class="ah"><h2 style="margin:0">'+(SE.id?"編輯員工":"新增員工")+'</h2></div><div class="ah">姓名 <input class="dt" id="sxn" maxlength="20" value="'+esc(SE.n)+'" style="width:180px"> <label><input type="checkbox" id="sxo"'+(SE.on?" checked":"")+'> 在職</label></div><table class="tb">'+WD.map(function(w){var d=w[0],a=SE.sch[d]||[];return"<tr><td><b>"+w[1]+"</b></td><td style=\"text-align:left\">"+a.map(function(g,k){return'<span class="sg"><input type="time" class="dt" data-sxi="'+d+"."+k+'.0" value="'+g[0]+'"> – <input type="time" class="dt" data-sxi="'+d+"."+k+'.1" value="'+g[1]+'"> <button data-sxx="'+d+"."+k+'" aria-label="刪除時段">✕</button></span>'}).join("")+(a.length?"":'<span style="color:var(--mute)">休息　</span>')+'<button data-sxa="'+d+'">＋時段</button></td><td><button data-sxc="'+d+'">複製到全部</button></td></tr>'}).join("")+'</table><div class="ah" style="margin-top:14px"><button data-sxcancel="1">取消</button><button class="pri" data-sxsave="1">儲存</button></div>'}
+ else{h='<div class="ah"><h2 style="margin:0">'+(SE.id?"編輯員工":"新增員工")+'</h2></div><div class="ah">姓名 <input class="dt" id="sxn" maxlength="20" value="'+esc(SE.n)+'" style="width:180px"> <label><input type="checkbox" id="sxo"'+(SE.on?" checked":"")+'> 在職</label> 打卡 PIN <input class="dt" id="sxp" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字" style="width:110px" value="'+esc(SE.pinNew||"")+'"> <span style="color:var(--mute);font-size:14px">'+(SE.clrPin?"儲存後清除 PIN":SE.pin?"已設定（留空＝不變）":"未設定＝不需 PIN")+"</span>"+(SE.pin&&!SE.clrPin?' <button data-sxclr="1">清除 PIN</button>':"")+'</div><table class="tb">'+WD.map(function(w){var d=w[0],a=SE.sch[d]||[];return"<tr><td><b>"+w[1]+"</b></td><td style=\"text-align:left\">"+a.map(function(g,k){return'<span class="sg"><input type="time" class="dt" data-sxi="'+d+"."+k+'.0" value="'+g[0]+'"> – <input type="time" class="dt" data-sxi="'+d+"."+k+'.1" value="'+g[1]+'"> <button data-sxx="'+d+"."+k+'" aria-label="刪除時段">✕</button></span>'}).join("")+(a.length?"":'<span style="color:var(--mute)">休息　</span>')+'<button data-sxa="'+d+'">＋時段</button></td><td><button data-sxc="'+d+'">複製到全部</button></td></tr>'}).join("")+'</table><div class="ah" style="margin-top:14px"><button data-sxcancel="1">取消</button><button class="pri" data-sxsave="1">儲存</button></div>'}
  $("tb").innerHTML=h}
-function syncSE(){var n=$("sxn");if(n)SE.n=n.value;var o=$("sxo");if(o)SE.on=o.checked}
+function syncSE(){var n=$("sxn");if(n)SE.n=n.value;var pp=$("sxp");if(pp)SE.pinNew=pp.value;var o=$("sxo");if(o)SE.on=o.checked}
 $("admin").addEventListener("change",function(e){var t=e.target;if(!SE||!t.dataset||!t.dataset.sxi)return;var p=t.dataset.sxi.split(".");SE.sch[p[0]][+p[1]][+p[2]]=t.value});
 $("admin").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var D=b.dataset;
  if(D.sxnew){SE={id:"",n:"",on:1,sch:{}};drawStaff()}
  else if(D.sxe){var s=STF.filter(function(x){return x.id===D.sxe})[0];SE=JSON.parse(JSON.stringify(s));drawStaff()}
  else if(D.sxt){var s2=STF.filter(function(x){return x.id===D.sxt})[0];call("saveStaff",[{id:s2.id,n:s2.n,on:s2.on?0:1,sch:s2.sch}],tStaff,function(m){alert(m)})}
  else if(D.sxd){var s3=STF.filter(function(x){return x.id===D.sxd})[0];if(confirm("確定刪除「"+s3.n+"」？過去的打卡紀錄會保留。"))call("deleteStaff",[s3.id],tStaff)}
+ else if(D.sxclr){syncSE();SE.clrPin=true;SE.pinNew="";drawStaff()}
  else if(D.sxcancel)tStaff();
  else if(D.sxa){syncSE();var d=D.sxa,a=SE.sch[d]||(SE.sch[d]=[]);a.push(a.length?["17:00","21:00"]:["11:00","14:00"]);drawStaff()}
  else if(D.sxx){syncSE();var q=D.sxx.split(".");SE.sch[q[0]].splice(+q[1],1);drawStaff()}
  else if(D.sxc){syncSE();var src=JSON.stringify(SE.sch[D.sxc]||[]);for(var i=0;i<7;i++)SE.sch[i]=JSON.parse(src);drawStaff()}
- else if(D.sxsave){syncSE();call("saveStaff",[SE],tStaff,function(m){alert(m)})}
+ else if(D.sxsave){syncSE();call("saveStaff",[{id:SE.id,n:SE.n,on:SE.on,sch:SE.sch,pin:SE.pinNew,clrPin:SE.clrPin}],tStaff,function(m){alert(m)})}
  else if(D.axp){var td=new Date(),f,t;if(D.axp==="today"){f=t=ymd(td)}else if(D.axp==="week"){var w=(td.getDay()+6)%7;f=ymd(new Date(td.getFullYear(),td.getMonth(),td.getDate()-w));t=ymd(td)}else if(D.axp==="month"){f=ymd(new Date(td.getFullYear(),td.getMonth(),1));t=ymd(td)}else{f=ymd(new Date(td.getFullYear(),td.getMonth()-1,1));t=ymd(new Date(td.getFullYear(),td.getMonth(),0))}AT.from=f;AT.to=t;AT.edit=null;tAtt(true)}
  else if(D.axq){AT.from=$("af").value;AT.to=$("at").value;AT.sid=$("as").value;if(!AT.from||!AT.to||AT.from>AT.to){alert("請選擇正確的日期範圍");return}AT.edit=null;tAtt(true)}
  else if(D.axnew){AT.edit={id:"",s:AT.sid||"",i:AT.to+"T12:00",o:""};tAtt(true)}
