@@ -62,10 +62,11 @@ small,.mute{color:var(--mute)}
 <li>畫面上方的「<b>🖨 列印</b>」會把明細單印到 mC-Print3 印表機。印表機設定、自動列印開關與「測試列印」在 <b>後台 → 設定 → 明細單列印</b>。</li></ul>
 <h3>印表機首次設定（只需做一次）</h3>
 <ol><li>印表機接上網路，記下 IP（開機時按住 FEED 鍵可印出自我測試單）。建議在路由器把這個 IP 固定給印表機，避免 IP 變動。</li>
-<li>用 Safari 開啟 <code>http://印表機IP</code>，進入設定畫面 → <b>SSL/TLS</b> → Create Self-Signed Certificate，Domain 填印表機 IP，再到 SSL/TLS Setting 選 Self_Signed、Submit，最後 Save 並重新啟動印表機。</li>
-<li>把印表機憑證安裝到 iPad 並設為信任（設定 → 一般 → 關於本機 → 憑證信任設定）。</li>
+<li>用 Safari 開啟 <code>http://印表機IP</code>，進入設定畫面 → <b>SSL/TLS</b> → Create Self-Signed Certificate，Domain 填印表機 IP，再到 SSL/TLS Setting 選 Self_Signed、Submit，最後 Save →「Save Configuration printing Restart device」→ Execute。<b>設定完成後請把印表機斷電重開一次</b>，HTTPS 才會真正啟動；設定單上 Self-Signed Certificate 要顯示 Exist。</li>
+<li>用 iPad 的 Safari 開啟 <code>https://印表機IP/StarWebPRNT/SendMessage</code>（要打 https），出現「此連線非私人連線」時點「顯示詳細資料」→「瀏覽此網站」。這一步讓 iPad 接受印表機的憑證，每台要列印的 iPad 都要做一次。</li>
 <li>到後台 → 設定 → 明細單列印，確認 IP，按「測試列印」。</li>
 <li>網站根目錄需放入 Star 官方的 <code>StarWebPrintBuilder.js</code> 與 <code>StarWebPrintTrader.js</code>。</li></ol>
+<p><b>列印失敗時：</b>「找不到 Star WebPRNT 程式檔」→ 上面兩個 js 檔沒上傳；「連不到印表機」→ 確認印表機開機、iPad 與印表機在同一個 Wi‑Fi、已做過第 3 步；若 IP 變了，到「設定 → 明細單列印」修改。</p>
 <h2 id="pay">4. 結帳</h2>
 <ol>
 <li>點桌號 →「結帳」（後台「設定」可選餐後結帳或餐前結帳）。</li>
